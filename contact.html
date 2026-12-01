@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | Naystore</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #F4F6F8;
+      color: #1E3235;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 28px;
+      align-items: start;
+      margin-bottom: 40px;
+    }
+
+    .info-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE3E8;
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid #EEF2F5;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      background-color: #E6ECF0;
+      color: #1E3235;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #1E3235;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #DCE3E8;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      background-color: #F8FAFC;
+      color: #1E3235;
+      transition: 0.2s;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: #1E3235;
+      background-color: #FFFFFF;
+    }
+
+    .map-box {
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE3E8;
+      border-radius: 20px;
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .map-box iframe {
+      width: 100%;
+      height: 280px;
+      border: 0;
+      border-radius: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi 5 Halaman Utama + Ikon Keranjang -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-nay.png" alt="Logo Naystore">
+      <span>Naystore</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="katalog.html">Katalog</a></li>
+      <li><a href="promo.html">Promo</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <a href="keranjang.html" class="cart-badge" title="Lihat Keranjang Belanja">🛒 (<span id="nav-cart-count">0</span>)</a>
+  </nav>
+
+  <main class="container">
+    <div class="section-title">
+      <h2>Hubungi Naystore</h2>
+      <p>Ada pertanyaan seputar bahan cetak, ukuran custom, atau konsultasi desain? Kami siap membantu!</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Kolom Kiri: Informasi Kontak & Jam Operasional -->
+      <div class="info-card">
+        <h3 style="margin-bottom: 20px;">Informasi Kontak</h3>
+
+        <div class="info-item">
+          <div class="info-icon">📱</div>
+          <div>
+            <strong>WhatsApp Admin</strong>
+            <p style="color: #5F6F72; font-size: 0.92rem; margin: 4px 0 8px;">0856-4076-6792 (Fast Response)</p>
+            <a href="https://wa.me/6285640766792?text=Halo%20Admin%20Naystore!" target="_blank" style="font-size: 0.88rem; font-weight: 700; color: #1E3235;">Chat Sekarang →</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📸</div>
+          <div>
+            <strong>Instagram Resmi</strong>
+            <p style="color: #5F6F72; font-size: 0.92rem; margin: 4px 0 8px;">@Nayhijrahstore</p>
+            <a href="https://instagram.com/nayhijrahstore" target="_blank" style="font-size: 0.88rem; font-weight: 700; color: #1E3235;">Kunjungi Profil IG →</a>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🕒</div>
+          <div>
+            <strong>Jam Operasional</strong>
+            <p style="color: #5F6F72; font-size: 0.9rem; margin-top: 4px;">
+              Senin – Sabtu: 08.00 – 20.00 WIB<br>
+              Minggu / Libur Nasional: Online Order Only
+            </p>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div>
+            <strong>Lokasi Workshop</strong>
+            <p style="color: #5F6F72; font-size: 0.9rem; margin-top: 4px;">
+              <!-- Bisa kamu ganti dengan alamat lengkap tempat usahamu -->
+              Workshop Percetakan Naystore, Indonesia
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Formulir Kirim Pesan Langsung ke WhatsApp -->
+      <div class="info-card">
+        <h3 style="margin-bottom: 6px;">Kirim Pesan / Tanya Harga</h3>
+        <p style="color: #5F6F72; font-size: 0.9rem; margin-bottom: 20px;">Isi formulir di bawah ini, pesanmu akan langsung diteruskan ke WhatsApp Admin.</p>
+
+        <form onsubmit="kirimPesanWA(event)">
+          <div class="form-group">
+            <label for="kontak-nama">Nama Kamu *</label>
+            <input type="text" id="kontak-nama" class="form-control" placeholder="Masukkan nama lengkap" required>
+          </div>
+
+          <div class="form-group">
+            <label for="kontak-kebutuhan">Kebutuhan Cetak *</label>
+            <select id="kontak-kebutuhan" class="form-control">
+              <option value="Tanya Harga / Bahan Cetak">Tanya Harga / Bahan Cetak</option>
+              <option value="Konsultasi Desain Custom">Konsultasi Desain Custom</option>
+              <option value="Order Jumlah Banyak (Grosir/Event)">Order Jumlah Banyak (Grosir/Event)</option>
+              <option value="Cek Status Pesanan">Cek Status Pesanan</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="kontak-pesan">Detail Pertanyaan *</label>
+            <textarea id="kontak-pesan" class="form-control" rows="4" placeholder="Contoh: Kak, mau tanya harga cetak stiker vinyl ukuran 5x5 cm untuk 500 pcs..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">💬 Kirim Pesan via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Peta Lokasi Workshop (Bisa diganti link embed Google Maps alamatmu sendiri) -->
+    <div class="map-box">
+      <h3 style="margin-bottom: 12px; font-size: 1.1rem;">Peta Lokasi Workshop Naystore</h3>
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126748.56347862248!2d107.5731165!3d-6.9034443!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e6398252477f%3A0x146a1f93d3e815b2!2sBandung%2C%20Kota%20Bandung%2C%20Jawa%20Barat!5e0!3m2!1sid!2sid!4v1700000000000" 
+        allowfullscreen="" 
+        loading="lazy">
+      </iframe>
+    </div>
+  </main>
+
+  <footer>
+    <p>Thanks For Support My Business — <strong>@Nayhijrahstore</strong></p>
+    <p style="margin-top: 4px; font-size: 0.8rem;">&copy; 2026 Naystore Printing. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const NOMOR_WA_ADMIN = "6285640766792";
+
+    function updateBadge() {
+      const cart = JSON.parse(localStorage.getItem('naystore_cart')) || [];
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('nav-cart-count').innerText = totalQty;
+    }
+
+    function kirimPesanWA(event) {
+      event.preventDefault();
+      const nama = document.getElementById('kontak-nama').value;
+      const kebutuhan = document.getElementById('kontak-kebutuhan').value;
+      const pesan = document.getElementById('kontak-pesan').value;
+
+      const teksWA = `Halo Admin Naystore! Saya menghubungi dari halaman Contact Website:\n\n` +
+                     `• *Nama:* ${nama}\n` +
+                     `• *Kebutuhan:* ${kebutuhan}\n` +
+                     `• *Pesan:* ${pesan}`;
+
+      const urlWA = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(teksWA)}`;
+      window.open(urlWA, '_blank');
+    }
+
+    updateBadge();
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang & Checkout QRIS | Naystore</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cart-item-card {
+      border: 1.5px solid #DCE3E1;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 16px;
+      background-color: #FAFDFC;
+    }
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px dashed #CBD5E1;
+      margin-bottom: 14px;
+    }
+    .qty-box {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .qty-box button {
+      border: none;
+      background: #F1F5F9;
+      padding: 5px 11px;
+      font-weight: 800;
+      cursor: pointer;
+      color: var(--brand-green);
+    }
+    .qty-box span {
+      padding: 4px 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .item-design-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .tab-mini {
+      padding: 7px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: 7px;
+      border: 1px solid #CBD5E1;
+      background: #FFFFFF;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+    }
+    .tab-mini.active {
+      background: var(--brand-green);
+      color: #FFFFFF;
+      border-color: var(--brand-green);
+    }
+    .mini-input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #DCE3E1;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      background: #FFFFFF;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.86rem;
+      margin-bottom: 6px;
+    }
+    .qris-box {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: #F4F8F7;
+      border: 2px dashed var(--brand-green);
+      border-radius: 14px;
+      text-align: center;
+    }
+    .qris-box img {
+      max-width: 220px;
+      width: 100%;
+      border-radius: 10px;
+      margin: 12px auto;
+      display: block;
+      border: 1px solid #DCE3E1;
+    }
+    @media (max-width: 860px) {
+      .checkout-grid { grid-template-columns: 1fr; }
+      .item-design-tabs { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-nay.png" alt="Logo Naystore">
+      <span>Naystore</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="katalog.html">Katalog</a></li>
+      <li><a href="promo.html">Promo</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="keranjang.html" class="cart-badge" title="Lihat Keranjang">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>(<span id="nav-cart-count">0</span>)</span>
+    </a>
+  </nav>
+
+  <main class="container">
+    <div class="section-title">
+      <h2>Keranjang Belanja & Checkout QRIS</h2>
+      <p>Atur catatan ukuran, tautan dokumen, atau tambah jasa desain (+Rp 15.000) secara terpisah untuk setiap produk.</p>
+    </div>
+
+    <div class="checkout-grid">
+      <div class="panel-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+          <h3 style="color:var(--brand-green); font-size:1.12rem;">1. Daftar Pesanan (Custom Per Barang)</h3>
+          <button type="button" onclick="hapusSemua()" style="background:none; border:none; color:#E11D48; font-weight:700; font-size:0.84rem; cursor:pointer; text-decoration:underline;">Hapus Semua</button>
+        </div>
+
+        <div id="cart-items-container"></div>
+
+        <div style="border-top:2px solid var(--border-color); padding-top:16px; margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+          <strong style="font-size:1.1rem;">Total Pembayaran</strong>
+          <strong id="total-pembayaran" style="font-size:1.3rem; color:var(--brand-green);">Rp 0</strong>
+        </div>
+
+        <div style="margin-top:14px;">
+          <a href="katalog.html" style="color:var(--brand-green); font-weight:700; font-size:0.88rem; text-decoration:none;">← Tambah Produk Lainnya</a>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="color:var(--brand-green); font-size:1.12rem; margin-bottom:4px;">2. Data Pemesan & Pembayaran</h3>
+        <p style="font-size:0.84rem; color:var(--text-muted); margin-bottom:16px;">Isi data di bawah untuk memunculkan kode QRIS & kirim rincian ke WhatsApp.</p>
+
+        <div class="form-group">
+          <label>Nama Pemesan *</label>
+          <input type="text" id="cust-name" class="mini-input" placeholder="Contoh: Naya Putri">
+        </div>
+
+        <div class="form-group">
+          <label>Nomor WhatsApp Aktif *</label>
+          <input type="tel" id="cust-phone" class="mini-input" placeholder="Contoh: 081234567890">
+        </div>
+
+        <div class="form-group">
+          <label>Metode Pengambilan / Pengiriman *</label>
+          <select id="cust-delivery" class="mini-input">
+            <option value="Ambil Sendiri di Workshop Naystore">Ambil Sendiri di Workshop Naystore</option>
+            <option value="Kirim Kurir Instan / Ojol">Kirim Kurir Instan / Ojol</option>
+            <option value="Ekspedisi Reguler (J&T / JNE)">Ekspedisi Reguler (J&T / JNE)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Kode Promo (Opsional)</label>
+          <input type="text" id="cust-promo" class="mini-input" placeholder="Masukkan kode promo jika ada">
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%; padding:12px;" onclick="tampilkanQRIS()">
+          💳 Tampilkan QRIS & Bayar
+        </button>
+
+        <div id="qris-section" class="qris-box">
+          <strong style="color:var(--brand-green); font-size:1rem;">Scan QRIS Naystore</strong>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-top:4px;">Total yang harus dibayar: <strong id="qris-nominal" style="color:var(--brand-green);">Rp 0</strong></p>
+          <img src="assets/qris-naystore.jpg" onerror="this.src='assets/qris-naystore.png'" alt="QRIS Naystore">
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;">Setelah transfer berhasil, klik tombol di bawah untuk kirim rincian order & bukti bayar ke WhatsApp Admin.</p>
+          <button type="button" class="btn btn-primary" style="width:100%; background:#15803D;" onclick="kirimKeWhatsApp()">
+            💬 Konfirmasi & Kirim Order ke WA
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Naystore (@Nayhijrahstore)</strong>
+        <span>Percetakan Digital Cepat, Rapi & Presisi</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="promo.html">Promo</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Naystore. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const BIAYA_DESAIN = 15000;
+
+    function formatRupiah(angka) {
+      return 'Rp ' + angka.toLocaleString('id-ID');
+    }
+
+    function getCart() {
+      try {
+        let raw = JSON.parse(localStorage.getItem('naystore_cart'));
+        if (!Array.isArray(raw)) return [];
+        return raw.map(item => ({
+          name: item.name || 'Produk Cetak',
+          price: Number(item.price) || 0,
+          qty: Number(item.qty) || 1,
+          designMode: item.designMode || 'link',
+          designLink: item.designLink || '',
+          docName: item.docName || '',
+          itemNote: item.itemNote || ''
+        }));
+      } catch (e) {
+        localStorage.removeItem('naystore_cart');
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem('naystore_cart', JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const container = document.getElementById('cart-items-container');
+      const totalItem = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('nav-cart-count').textContent = totalItem;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div style="text-align:center; padding:32px 16px; color:var(--text-muted);">
+            <p style="margin-bottom:12px;">Keranjang cetak kamu masih kosong.</p>
+            <a href="katalog.html" class="btn btn-primary">Lihat Katalog Produk</a>
+          </div>
+        `;
+        document.getElementById('total-pembayaran').textContent = 'Rp 0';
+        return;
+      }
+
+      let grandTotal = 0;
+      container.innerHTML = '';
+
+      cart.forEach((item, index) => {
+        const biayaJasaItem = item.designMode === 'jasa' ? BIAYA_DESAIN : 0;
+        const subtotalItem = (item.price * item.qty) + biayaJasaItem;
+        grandTotal += subtotalItem;
+
+        let designFieldHTML = '';
+        if (item.designMode === 'link') {
+          designFieldHTML = `
+            <input type="url" class="mini-input" placeholder="🔗 Tempel link Google Drive / Canva untuk produk ini..."
+              value="${item.designLink}" onchange="updateField(${index}, 'designLink', this.value)">
+          `;
+        } else if (item.designMode === 'dokumen') {
+          designFieldHTML = `
+            <div style="background:#FFFFFF; border:1px dashed #94A3B8; padding:8px 10px; border-radius:8px; margin-bottom:8px;">
+              <input type="file" style="font-size:0.8rem; width:100%;" onchange="pilihFileItem(${index}, this)">
+              ${item.docName ? `<div style="font-size:0.78rem; color:var(--brand-green); font-weight:700; margin-top:4px;">📄 Dokumen terpilih: ${item.docName} (akan dikirim di WA)</div>` : `<div style="font-size:0.75rem; color:var(--text-muted); margin-top:3px;">Pilih PDF/JPG/CDR (otomatis tercatat di WA)</div>`}
+            </div>
+          `;
+        } else {
+          designFieldHTML = `
+            <div style="background:#E7F1EF; color:#18433D; padding:8px 12px; border-radius:8px; font-size:0.8rem; font-weight:600; margin-bottom:8px;">
+              ✨ Ditambahkan Jasa Desain / Editing (+Rp 15.000). Tulis konsep desain di kolom catatan bawah!
+            </div>
+          `;
+        }
+
+        container.innerHTML += `
+          <div class="cart-item-card">
+            <div class="item-header">
+              <div>
+                <strong style="font-size:1.02rem; color:var(--text-main);">${item.name}</strong>
+                <div style="font-size:0.83rem; color:var(--text-muted);">
+                  ${formatRupiah(item.price)} / item ${biayaJasaItem > 0 ? '+ Rp 15.000 (Jasa Desain)' : ''}
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:800; color:var(--brand-green); font-size:1rem; margin-bottom:6px;">
+                  ${formatRupiah(subtotalItem)}
+                </div>
+                <div style="display:flex; align-items:center; gap:10px; justify-content:flex-end;">
+                  <div class="qty-box">
+                    <button type="button" onclick="ubahQty(${index}, -1)">-</button>
+                    <span>${item.qty}</span>
+                    <button type="button" onclick="ubahQty(${index}, 1)">+</button>
+                  </div>
+                  <button type="button" onclick="hapusItem(${index})" style="background:none; border:none; color:#E11D48; font-size:0.8rem; font-weight:700; cursor:pointer;">Hapus</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="font-size:0.8rem; font-weight:700; color:var(--brand-green); margin-bottom:6px;">
+              Opsi Desain & Catatan Produk Ini:
+            </div>
+            <div class="item-design-tabs">
+              <button type="button" class="tab-mini ${item.designMode === 'link' ? 'active' : ''}" onclick="ubahModeDesain(${index}, 'link')">🔗 Link Desain</button>
+              <button type="button" class="tab-mini ${item.designMode === 'dokumen' ? 'active' : ''}" onclick="ubahModeDesain(${index}, 'dokumen')">📄 Dokumen</button>
+              <button type="button" class="tab-mini ${item.designMode === 'jasa' ? 'active' : ''}" onclick="ubahModeDesain(${index}, 'jasa')">✨ Plus Desain (+15rb)</button>
+            </div>
+
+            ${designFieldHTML}
+
+            <input type="text" class="mini-input" style="margin-bottom:0;"
+              placeholder="📝 Catatan khusus produk ini (ukuran, laminasi, teks desain, dll)..."
+              value="${item.itemNote}" onchange="updateField(${index}, 'itemNote', this.value)">
+          </div>
+        `;
+      });
+
+      document.getElementById('total-pembayaran').textContent = formatRupiah(grandTotal);
+      document.getElementById('qris-nominal').textContent = formatRupiah(grandTotal);
+    }
+
+    function ubahQty(index, delta) {
+      const cart = getCart();
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      saveCart(cart);
+    }
+
+    function hapusItem(index) {
+      const cart = getCart();
+      cart.splice(index, 1);
+      saveCart(cart);
+    }
+
+    function hapusSemua() {
+      if (confirm('Kosongkan semua pesanan di keranjang?')) {
+        localStorage.removeItem('naystore_cart');
+        renderCart();
+      }
+    }
+
+    function ubahModeDesain(index, mode) {
+      const cart = getCart();
+      cart[index].designMode = mode;
+      saveCart(cart);
+    }
+
+    function updateField(index, field, value) {
+      const cart = getCart();
+      cart[index][field] = value;
+      localStorage.setItem('naystore_cart', JSON.stringify(cart));
+    }
+
+    function pilihFileItem(index, inputEl) {
+      if (inputEl.files.length > 0) {
+        const cart = getCart();
+        cart[index].docName = inputEl.files[0].name;
+        saveCart(cart);
+      }
+    }
+
+    function tampilkanQRIS() {
+      const cart = getCart();
+      if (cart.length === 0) { alert('Keranjang masih kosong!'); return; }
+      const nama = document.getElementById('cust-name').value.trim();
+      const hp = document.getElementById('cust-phone').value.trim();
+      if (!nama || !hp) { alert('Mohon isi Nama Pemesan dan Nomor WhatsApp terlebih dahulu.'); return; }
+      document.getElementById('qris-section').style.display = 'block';
+      document.getElementById('qris-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function kirimKeWhatsApp() {
+      const cart = getCart();
+      const nama = document.getElementById('cust-name').value.trim();
+      const hp = document.getElementById('cust-phone').value.trim();
+      const metode = document.getElementById('cust-delivery').value;
+      const promo = document.getElementById('cust-promo').value.trim() || '-';
+
+      let grandTotal = 0;
+      let rincianProduk = '';
+
+      cart.forEach((item, i) => {
+        const biayaJasa = item.designMode === 'jasa' ? BIAYA_DESAIN : 0;
+        const sub = (item.price * item.qty) + biayaJasa;
+        grandTotal += sub;
+
+        let infoDesain = '';
+        if (item.designMode === 'link') infoDesain = `Link Desain: ${item.designLink || '(Menyusul)'}`;
+        else if (item.designMode === 'dokumen') infoDesain = `File Dokumen: ${item.docName || '(Dilampirkan di chat)'}`;
+        else infoDesain = `Plus Jasa Desain (+Rp 15.000)`;
+
+        rincianProduk += `${i + 1}. *${item.name}* (${item.qty}x) = ${formatRupiah(sub)}\n   • ${infoDesain}\n   • Catatan: ${item.itemNote || '-'}\n\n`;
+      });
+
+      const pesanWA = `Halo Admin *Naystore*, saya konfirmasi pesanan cetak:\n\n*Nama:* ${nama}\n*No. WA:* ${hp}\n*Pengiriman:* ${metode}\n*Kode Promo:* ${promo}\n\n*Rincian Pesanan:*\n${rincianProduk}*Total Bayar (QRIS):* ${formatRupiah(grandTotal)}\n\nBerikut saya lampirkan bukti transfer QRIS (dan file dokumen desain jika ada). Terima kasih!`;
+      window.open(`https://wa.me/6285640766792?text=${encodeURIComponent(pesanWA)}`, '_blank');
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>

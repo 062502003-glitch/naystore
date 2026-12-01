@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promo & Paket Hemat | Naystore</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #F4F6F8;
+      color: #1E3235;
+    }
+
+    /* Banner Utama Promo */
+    .promo-hero {
+      background: linear-gradient(135deg, #1E3235 0%, #2F4B50 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 40px 36px;
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      box-shadow: 0 12px 28px rgba(30, 50, 53, 0.12);
+    }
+
+    .promo-badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.15);
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Kotak Kode Voucher */
+    .voucher-box {
+      background-color: #FFFFFF;
+      color: #1E3235;
+      padding: 20px 24px;
+      border-radius: 16px;
+      text-align: center;
+      min-width: 240px;
+      border: 2px dashed #9AB0B8;
+    }
+
+    .voucher-code {
+      background-color: #EEF3F6;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 1px;
+      margin: 10px 0;
+      display: block;
+      color: #1E3235;
+    }
+
+    /* Kartu Paket Bundling */
+    .bundle-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE3E8;
+      border-radius: 20px;
+      padding: 28px 24px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 0.2s;
+    }
+
+    .bundle-card:hover {
+      border-color: #1E3235;
+      box-shadow: 0 10px 24px rgba(30, 50, 53, 0.07);
+    }
+
+    .hemat-tag {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background-color: #E3EAEF;
+      color: #1E3235;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    .bundle-list {
+      list-style: none;
+      margin: 16px 0;
+      padding-left: 0;
+    }
+
+    .bundle-list li {
+      font-size: 0.9rem;
+      color: #5F6F72;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .price-strike {
+      font-size: 0.9rem;
+      color: #8A999D;
+      text-decoration: line-through;
+    }
+
+    .price-final {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #1E3235;
+      margin-bottom: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi 5 Halaman Utama + Ikon Keranjang -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-nay.png" alt="Logo Naystore">
+      <span>Naystore</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="katalog.html">Katalog</a></li>
+      <li><a href="promo.html" class="active">Promo</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="keranjang.html" class="cart-badge" title="Lihat Keranjang Belanja">🛒 (<span id="nav-cart-count">0</span>)</a>
+  </nav>
+
+  <main class="container">
+    <!-- Banner Promo Utama -->
+    <section class="promo-hero">
+      <div style="max-width: 560px;">
+        <span class="promo-badge">🎉 Spesial UMKM & Pelanggan Baru</span>
+        <h1 style="font-size: 2.1rem; line-height: 1.25; margin-bottom: 12px;">Gratis Desain Ringan & Diskon Cetak Massal!</h1>
+        <p style="color: #D2DCE0; font-size: 0.98rem;">Pesan kebutuhan kemasan atau promosi usahamu sekarang. Gunakan kode promo di samping saat konsultasi via WA atau tulis di catatan keranjang.</p>
+      </div>
+      <div class="voucher-box">
+        <span style="font-size: 0.85rem; color: #5F6F72;">Kode Voucher Pelanggan Baru:</span>
+        <span class="voucher-code" id="kode-voucher">NAYHEMAT10</span>
+        <button class="btn btn-primary" style="width: 100%; padding: 8px 16px; font-size: 0.88rem;" onclick="salinKode()">📋 Salin Kode Promo</button>
+      </div>
+    </section>
+
+    <!-- Daftar Paket Bundling Hemat -->
+    <div class="section-title">
+      <h2>Paket Bundling Hemat Naystore</h2>
+      <p>Lebih hemat cetak sepaket untuk kebutuhan branding produk dan acara</p>
+    </div>
+
+    <div class="grid-3">
+      <!-- Paket 1 -->
+      <div class="bundle-card">
+        <div>
+          <span class="hemat-tag">Hemat Rp 15.000</span>
+          <span class="product-cat">Paket Starter UMKM</span>
+          <h3 class="product-title">Paket Branding Kemasan</h3>
+          <ul class="bundle-list">
+            <li>✔ 3 Lembar Stiker Vinyl A3+ (Cut)</li>
+            <li>✔ 100 pcs Thank You Card Custom</li>
+            <li>✔ Gratis bantu tata letak ukuran</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-strike">Rp 100.000</div>
+          <div class="price-final">Rp 85.000</div>
+          <div style="display: flex; gap: 8px; flex-direction: column;">
+            <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Paket Branding Kemasan (Promo)', 85000)">🛒 + Tambah ke Keranjang</button>
+            <button class="btn btn-outline" style="width: 100%;" onclick="klaimPromoWA('Paket Branding Kemasan', 85000)">💬 Klaim Promo via WA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paket 2 -->
+      <div class="bundle-card">
+        <div>
+          <span class="hemat-tag">Hemat Rp 25.000</span>
+          <span class="product-cat">Paket Buka Toko / Booth</span>
+          <h3 class="product-title">Paket Promosi Booth & Event</h3>
+          <ul class="bundle-list">
+            <li>✔ 1 Set X-Banner 60x160 cm Lengkap</li>
+            <li>✔ 1 Spanduk Flexi Ukuran 2x1 Meter</li>
+            <li>✔ Gratis mata ayam tiap sudut</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-strike">Rp 121.000</div>
+          <div class="price-final">Rp 96.000</div>
+          <div style="display: flex; gap: 8px; flex-direction: column;">
+            <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Paket Promosi Booth & Event (Promo)', 96000)">🛒 + Tambah ke Keranjang</button>
+            <button class="btn btn-outline" style="width: 100%;" onclick="klaimPromoWA('Paket Promosi Booth & Event', 96000)">💬 Klaim Promo via WA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Paket 3 -->
+      <div class="bundle-card">
+        <div>
+          <span class="hemat-tag">Hemat Rp 20.000</span>
+          <span class="product-cat">Paket Fashion & Hijab</span>
+          <h3 class="product-title">Paket Label Hijab & Olshop</h3>
+          <ul class="bundle-list">
+            <li>✔ 100 pcs Hang Tag Art Carton 310gr</li>
+            <li>✔ 2 Lembar Stiker Segel Kemasan A3</li>
+            <li>✔ 12 pcs Paper Bag Kraft Custom</li>
+          </ul>
+        </div>
+        <div>
+          <div class="price-strike">Rp 102.000</div>
+          <div class="price-final">Rp 82.000</div>
+          <div style="display: flex; gap: 8px; flex-direction: column;">
+            <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Paket Label Hijab & Olshop (Promo)', 82000)">🛒 + Tambah ke Keranjang</button>
+            <button class="btn btn-outline" style="width: 100%;" onclick="klaimPromoWA('Paket Label Hijab & Olshop', 82000)">💬 Klaim Promo via WA</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Thanks For Support My Business — <strong>@Nayhijrahstore</strong></p>
+    <p style="margin-top: 4px; font-size: 0.8rem;">&copy; 2026 Naystore Printing. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const NOMOR_WA_ADMIN = "6285640766792";
+
+    function updateBadge() {
+      const cart = JSON.parse(localStorage.getItem('naystore_cart')) || [];
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('nav-cart-count').innerText = totalQty;
+    }
+
+    function salinKode() {
+      const kode = document.getElementById('kode-voucher').innerText;
+      navigator.clipboard.writeText(kode);
+      alert('✅ Kode promo "' + kode + '" berhasil disalin! Tempel di catatan pesanan saat checkout atau kirim ke WA.');
+    }
+
+    function tambahKeranjang(nama, harga) {
+      let cart = JSON.parse(localStorage.getItem('naystore_cart')) || [];
+      const index = cart.findIndex(item => item.nama === nama);
+      if (index > -1) {
+        cart[index].qty += 1;
+      } else {
+        cart.push({ nama: nama, harga: harga, qty: 1 });
+      }
+      localStorage.setItem('naystore_cart', JSON.stringify(cart));
+      updateBadge();
+      alert('✅ "' + nama + '" berhasil masuk ke keranjang!');
+    }
+
+    function klaimPromoWA(namaPaket, harga) {
+      const hargaFormat = 'Rp ' + harga.toLocaleString('id-ID');
+      const pesan = `Halo Admin Naystore! Saya mau klaim promo bundling:\n\n` +
+                    `• *Paket Promo:* ${namaPaket}\n` +
+                    `• *Harga Promo:* ${hargaFormat}\n\n` +
+                    `Mohon info untuk pengiriman file desain dan prosesnya ya. Terima kasih!`;
+
+      const urlWA = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesan)}`;
+      window.open(urlWA, '_blank');
+    }
+
+    updateBadge();
+  </script>
+
+</body>
+</html>

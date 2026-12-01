@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Naystore</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #F4F6F8;
+      color: #1E3235;
+    }
+
+    /* Profil Utama About Us */
+    .about-box {
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE3E8;
+      border-radius: 20px;
+      padding: 44px 40px;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 44px;
+      box-shadow: 0 10px 28px rgba(30, 50, 53, 0.04);
+    }
+
+    .about-logo-card {
+      background: linear-gradient(145deg, #F8FAFC 0%, #EBF0F4 100%);
+      border: 1.5px solid #D3DEE5;
+      border-radius: 18px;
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .about-logo-card img {
+      width: 130px;
+      margin-bottom: 14px;
+    }
+
+    .about-tag {
+      display: inline-block;
+      background-color: #E3EAEF;
+      color: #1E3235;
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    /* Visi & Misi */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .vm-card {
+      background-color: #FFFFFF;
+      border: 1px solid #DCE3E8;
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .vm-card h3 {
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vm-list {
+      padding-left: 18px;
+      color: #5F6F72;
+    }
+
+    .vm-list li {
+      margin-bottom: 8px;
+    }
+
+    /* Alur Cara Pemesanan (4 Langkah) */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .step-card {
+      background-color: #FFFFFF;
+      border: 1px solid #DCE3E8;
+      border-radius: 18px;
+      padding: 24px 20px;
+      position: relative;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      background-color: #1E3235;
+      color: #FFFFFF;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .about-box {
+        grid-template-columns: 1fr;
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi 5 Halaman Utama + Ikon Keranjang -->
+  <nav class="navbar">
+    <a href="index.html" class="brand">
+      <img src="assets/logo-nay.png" alt="Logo Naystore">
+      <span>Naystore</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="katalog.html">Katalog</a></li>
+      <li><a href="promo.html">Promo</a></li>
+      <li><a href="about.html" class="active">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="keranjang.html" class="cart-badge" title="Lihat Keranjang Belanja">🛒 (<span id="nav-cart-count">0</span>)</a>
+  </nav>
+
+  <main class="container">
+    <!-- Profil Usaha Naystore -->
+    <section class="about-box">
+      <div class="about-logo-card">
+        <img src="assets/logo-nay.png" alt="Logo Monogram Naystore">
+        <p style="font-size: 0.85rem; color: #5F6F72;">Official Printing Partner<br><strong style="color: #1E3235;">@Nayhijrahstore</strong></p>
+      </div>
+      <div>
+        <span class="about-tag">Tentang Naystore</span>
+        <h1 style="font-size: 2rem; line-height: 1.25; margin-bottom: 14px;">Partner Percetakan Modern untuk Kemasan & Promosi Usahamu</h1>
+        <p style="color: #5F6F72; margin-bottom: 14px;">
+          <strong>Naystore (@Nayhijrahstore)</strong> hadir sebagai layanan percetakan digital dan kreatif yang membantu pelaku UMKM, mahasiswa, maupun kebutuhan acara personal mendapatkan hasil cetak berkualitas tanpa proses yang rumit.
+        </p>
+        <p style="color: #5F6F72; margin-bottom: 22px;">
+          Mulai dari cetak stiker label kemasan, kartu nama, brosur, spanduk, hingga merchandise custom—semua kami kerjakan dengan ketelitian potongan, ketajaman warna, serta kemudahan pemesanan mandiri melalui katalog online dan pembayaran instan QRIS.
+        </p>
+        <a href="katalog.html" class="btn btn-primary">Lihat Layanan Cetak Kami</a>
+      </div>
+    </section>
+
+    <!-- Visi & Misi -->
+    <section class="grid-2">
+      <div class="vm-card">
+        <h3>🎯 Visi Kami</h3>
+        <p style="color: #5F6F72;">Menjadi solusi percetakan digital pilihan utama yang terpercaya, cepat, dan mudah diakses oleh setiap pelaku usaha kreatif dan masyarakat luas.</p>
+      </div>
+      <div class="vm-card">
+        <h3>🚀 Misi Kami</h3>
+        <ul class="vm-list">
+          <li>Menghadirkan hasil cetak presisi dengan bahan berkualitas terbaik.</li>
+          <li>Memberikan harga yang transparan dan ramah bagi pelaku UMKM.</li>
+          <li>Mempermudah transaksi pelanggan lewat pemesanan online dan QRIS.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4 Langkah Cara Pemesanan -->
+    <section>
+      <div class="section-title">
+        <h2>Cara Pemesanan di Naystore</h2>
+        <p>Proses praktis dari pilih produk sampai cetakan siap diambil atau dikirim</p>
+      </div>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h4 style="margin-bottom: 6px;">Pilih Produk Cetak</h4>
+          <p style="font-size: 0.9rem; color: #5F6F72;">Buka halaman Katalog atau Promo, lalu masukkan produk ke Keranjang atau klik Pesan via WA.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h4 style="margin-bottom: 6px;">Isi Data & Catatan</h4>
+          <p style="font-size: 0.9rem; color: #5F6F72;">Lengkapi nama, nomor WhatsApp, serta catatan ukuran atau link file desain (Canva/Google Drive).</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h4 style="margin-bottom: 6px;">Bayar Instan via QRIS</h4>
+          <p style="font-size: 0.9rem; color: #5F6F72;">Scan kode QRIS Naystore sesuai total tagihan, lalu kirimkan konfirmasi bukti bayar ke WhatsApp Admin.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">4</div>
+          <h4 style="margin-bottom: 6px;">Proses Cetak & Selesai</h4>
+          <p style="font-size: 0.9rem; color: #5F6F72;">Pesanan langsung diproses cetak dan siap diambil di workshop atau dikirim ke alamatmu.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Thanks For Support My Business — <strong>@Nayhijrahstore</strong></p>
+    <p style="margin-top: 4px; font-size: 0.8rem;">&copy; 2026 Naystore Printing. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function updateBadge() {
+      const cart = JSON.parse(localStorage.getItem('naystore_cart')) || [];
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('nav-cart-count').innerText = totalQty;
+    }
+    updateBadge();
+  </script>
+
+</body>
+</html>
