@@ -16,220 +16,244 @@
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
       <li><a href="katalog.html" class="active">Katalog</a></li>
-      <li><a href="keranjang.html">Keranjang</a></li>
-      <li><a href="pembayaran.html">Pembayaran</a></li>
-      <li><a href="tentang.html">Tentang</a></li>
+      <li><a href="promo.html">Promo</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact</a></li>
     </ul>
-    <a href="keranjang.html" class="cart-badge">🛒 Keranjang (<span id="nav-cart-count">0</span>)</a>
+    <a href="keranjang.html" class="cart-badge" title="Lihat Keranjang">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span>(<span id="nav-cart-count">0</span>)</span>
+    </a>
   </nav>
 
   <main class="container">
     <div class="section-title">
-      <h2>Katalog Layanan Cetak</h2>
-      <p>Pilih produk percetakan sesuai kebutuhanmu — bisa masuk keranjang (bayar QRIS) atau pesan langsung via WhatsApp</p>
+      <h2>Katalog Percetakan Naystore</h2>
+      <p>Pilih produk cetak lalu klik <strong>+ Keranjang</strong> untuk mengatur catatan, tautan desain, atau tambah jasa desain (+Rp 15.000) per item.</p>
     </div>
 
-    <!-- Filter Kategori -->
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="filterProduk('semua', this)">Semua Produk</button>
+      <button class="filter-btn active" onclick="filterProduk('all', this)">Semua Produk (12)</button>
       <button class="filter-btn" onclick="filterProduk('stiker', this)">Stiker & Label</button>
-      <button class="filter-btn" onclick="filterProduk('banner', this)">Banner & Spanduk</button>
-      <button class="filter-btn" onclick="filterProduk('kertas', this)">Kartu & Brosur</button>
-      <button class="filter-btn" onclick="filterProduk('merch', this)">Merch & Kemasan</button>
+      <button class="filter-btn" onclick="filterProduk('banner', this)">Spanduk & Banner</button>
+      <button class="filter-btn" onclick="filterProduk('kertas', this)">Brosur & Kartu</button>
+      <button class="filter-btn" onclick="filterProduk('packaging', this)">Paper Bag & Hang Tag</button>
+      <button class="filter-btn" onclick="filterProduk('merch', this)">Merchandise</button>
     </div>
 
-    <!-- Daftar Produk (Total 12 Produk Lengkap dengan 2 Tombol) -->
-    <div class="grid-3" id="product-list">
-      
-      <!-- KATEGORI 1: STIKER & LABEL -->
+    <div class="grid-3">
+
+      <!-- 1. STIKER VINYL -->
       <div class="card product-item" data-category="stiker">
         <div class="product-img-box">
-          <img src="assets/stiker-vinyl.jpg" alt="Stiker Vinyl A3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/stiker-vinyl.jpg" alt="Stiker Vinyl Anti Air" style="width:100%; height:100%; object-fit:contain;">
         </div>
         <span class="product-cat">Stiker & Label</span>
-        <h3 class="product-title">Stiker Vinyl A3</h3>
-        <p class="product-desc">Cocok untuk label kemasan makanan & minuman, sudah termasuk cutting kiss-cut rapi.</p>
-        <div class="product-price">Rp 20.000 <span>/ lembar A3+</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Stiker Vinyl A3', 20000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Stiker Vinyl A3', 20000)">💬 Pesan Langsung via WA</button>
+        <h3 class="product-title">Stiker Vinyl Anti Air A3+</h3>
+        <p class="product-desc">Bahan plastik tahan air & kulkas, cocok untuk kemasan minuman dingin, skincare, dan frozen food.</p>
+        <div class="product-price">Rp 10.000 <span>/ lembar A3+</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Stiker Vinyl Anti Air A3+', 10000)">+ Keranjang</button>
+          <a href="order.html?produk=Stiker%20Vinyl%20Anti%20Air%20A3%2B&price=10000&img=assets/stiker-vinyl.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
+      <!-- 2. STIKER TRANSPARAN -->
       <div class="card product-item" data-category="stiker">
         <div class="product-img-box">
-          <img src="assets/stiker-transparan.jpg" alt="Stiker Transparan Anti Air A3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/stiker-transparan.jpg" alt="Stiker Transparan A3+" style="width:100%; height:100%; object-fit:contain;">
         </div>
         <span class="product-cat">Stiker & Label</span>
-        <h3 class="product-title">Stiker Transparan Anti Air A3</h3>
-        <p class="product-desc">Bahan bening tahan air & kulkas, cocok untuk botol minuman kekinian atau skincare.</p>
-        <div class="product-price">Rp 18.000 <span>/ lembar A3+</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Stiker Transparan Anti Air A3', 18000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Stiker Transparan Anti Air A3', 18000)">💬 Pesan Langsung via WA</button>
+        <h3 class="product-title">Stiker Transparan A3+</h3>
+        <p class="product-desc">Tampilan bening menyatu dengan botol atau cup minuman, anti air dan daya rekat kuat.</p>
+        <div class="product-price">Rp 12.000 <span>/ lembar A3+</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Stiker Transparan A3+', 12000)">+ Keranjang</button>
+          <a href="order.html?produk=Stiker%20Transparan%20A3%2B&price=12000&img=assets/stiker-transparan.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
+      <!-- 3. STIKER SEGEL KEMASAN -->
       <div class="card product-item" data-category="stiker">
         <div class="product-img-box">
-          <img src="assets/stiker-segel.jpg" alt="Stiker Segel Kemasan Chromo A3" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/stiker-segel.jpg" alt="Stiker Segel Kemasan" style="width:100%; height:100%; object-fit:contain;">
         </div>
         <span class="product-cat">Stiker & Label</span>
-        <h3 class="product-title">Stiker Segel Kemasan Chromo A3</h3>
-        <p class="product-desc">Desain memanjang untuk segel tutup toples kue kering atau box hampers agar lebih eksklusif.</p>
-        <div class="product-price">Rp 13.500 <span>/ lembar A3+</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Stiker Segel Kemasan Chromo A3', 13500)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Stiker Segel Kemasan Chromo A3', 13500)">💬 Pesan Langsung via WA</button>
+        <h3 class="product-title">Stiker Segel Box & Toples</h3>
+        <p class="product-desc">Membuat kemasan dus makanan, toples kue, dan hampers terlihat lebih rapi dan terpercaya.</p>
+        <div class="product-price">Rp 8.000 <span>/ lembar A3+</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Stiker Segel Box & Toples', 8000)">+ Keranjang</button>
+          <a href="order.html?produk=Stiker%20Segel%20Box%20%26%20Toples&price=8000&img=assets/stiker-segel.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
-      <!-- KATEGORI 2: BANNER & SPANDUK -->
+      <!-- 4. SPANDUK / BANNER FLEXI -->
       <div class="card product-item" data-category="banner">
         <div class="product-img-box">
-          <img src="assets/spanduk-flexi.jpg" alt="Spanduk Flexi Per-Meter" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/spanduk-flexi.jpg" alt="Spanduk Banner Flexi" style="width:100%; height:100%; object-fit:contain;">
         </div>
-        <span class="product-cat">Banner & Spanduk</span>
-        <h3 class="product-title">Spanduk Flexi Per-Meter</h3>
-        <p class="product-desc">Tahan cuaca dan air, cetak tajam, gratis finishing mata ayam tiap sudut.</p>
-        <div class="product-price">Rp 23.000 <span>/ meter</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Spanduk Flexi Per-Meter', 23000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Spanduk Flexi Per-Meter', 23000)">💬 Pesan Langsung via WA</button>
+        <span class="product-cat">Spanduk & Banner</span>
+        <h3 class="product-title">Spanduk / Banner Flexi</h3>
+        <p class="product-desc">Cetak spanduk jualan, banner meja booth, hingga baliho promosi dengan warna tajam tahan cuaca.</p>
+        <div class="product-price">Rp 25.000 <span>/ meter</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Spanduk / Banner Flexi', 25000)">+ Keranjang</button>
+          <a href="order.html?produk=Spanduk%20%2F%20Banner%20Flexi&price=25000&img=assets/spanduk-flexi.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
+      <!-- 5. ROLL UP BANNER -->
       <div class="card product-item" data-category="banner">
         <div class="product-img-box">
-          <img src="assets/x-banner.jpg" alt="X-Banner Paket Lengkap" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/rollup-banner.jpg" alt="Roll Up Banner" style="width:100%; height:100%; object-fit:contain;">
         </div>
-        <span class="product-cat">Banner & Spanduk</span>
-        <h3 class="product-title">X-Banner Paket Lengkap</h3>
-        <p class="product-desc">Ukuran 60x160 cm sudah termasuk tiang penyangga X-Banner dan tas sarung hitam.</p>
+        <span class="product-cat">Spanduk & Banner</span>
+        <h3 class="product-title">Roll Up Banner Standing</h3>
+        <p class="product-desc">Lengkap dengan tiang penyangga aluminium kokoh, praktis dibawa untuk pameran, toko & event.</p>
+        <div class="product-price">Rp 175.000 <span>/ set</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Roll Up Banner Standing (Set)', 175000)">+ Keranjang</button>
+          <a href="order.html?produk=Roll%20Up%20Banner%20Standing%20(Set)&price=175000&img=assets/rollup-banner.jpg" class="btn btn-outline">Detail</a>
+        </div>
+      </div>
+
+      <!-- 6. X-BANNER STANDING -->
+      <div class="card product-item" data-category="banner">
+        <div class="product-img-box">
+          <img src="assets/x-banner.jpg" alt="X-Banner Standing" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <span class="product-cat">Spanduk & Banner</span>
+        <h3 class="product-title">X-Banner Standing (60x160 cm)</h3>
+        <p class="product-desc">Paket cetak banner plus rangka penyangga X-Banner ringan untuk promosi depan toko & event.</p>
         <div class="product-price">Rp 75.000 <span>/ set</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('X-Banner Paket Lengkap', 75000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('X-Banner Paket Lengkap', 75000)">💬 Pesan Langsung via WA</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('X-Banner Standing (60x160 cm)', 75000)">+ Keranjang</button>
+          <a href="order.html?produk=X-Banner%20Standing%20(60x160%20cm)&price=75000&img=assets/x-banner.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
-      <div class="card product-item" data-category="banner">
-        <div class="product-img-box">
-          <img src="assets/rollup-banner.jpg" alt="Roll Up Banner Aluminium" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
-        </div>
-        <span class="product-cat">Banner & Spanduk</span>
-        <h3 class="product-title">Roll Up Banner Aluminium</h3>
-        <p class="product-desc">Tampilan lebih kokoh & mewah untuk pameran, seminar, atau depan toko ukuran 60x160 cm.</p>
-        <div class="product-price">Rp 165.000 <span>/ set</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Roll Up Banner Aluminium', 165000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Roll Up Banner Aluminium', 165000)">💬 Pesan Langsung via WA</button>
-        </div>
-      </div>
-
-      <!-- KATEGORI 3: KARTU & BROSUR -->
+      <!-- 7. BROSUR / KARTU TASYAKURAN A5 -->
       <div class="card product-item" data-category="kertas">
         <div class="product-img-box">
-          <img src="assets/kartu-nama.jpg" alt="Kartu Nama Art Carton 260gr" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/brosur-a5.jpg" alt="Brosur & Kartu Tasyakuran A5" style="width:100%; height:100%; object-fit:contain;">
         </div>
-        <span class="product-cat">Kartu & Brosur</span>
-        <h3 class="product-title">Kartu Nama Art Carton 260gr</h3>
-        <p class="product-desc">Isi 100 pcs per box, tekstur halus dan tebal, tersedia opsi laminasi doff/glossy.</p>
-        <div class="product-price">Rp 35.000 <span>/ box (100 pcs)</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Kartu Nama Art Carton 260gr', 35000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Kartu Nama Art Carton 260gr', 35000)">💬 Pesan Langsung via WA</button>
+        <span class="product-cat">Brosur & Kartu</span>
+        <h3 class="product-title">Brosur / Kartu Tasyakuran A5</h3>
+        <p class="product-desc">Cetak tajam full color untuk brosur promosi, kartu ucapan aqiqah, syukuran, maupun undangan.</p>
+        <div class="product-price">Rp 65.000 <span>/ 100 lembar</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Brosur / Kartu Tasyakuran A5 (100 lbr)', 65000)">+ Keranjang</button>
+          <a href="order.html?produk=Brosur%20%2F%20Kartu%20Tasyakuran%20A5%20(100%20lbr)&price=65000&img=assets/brosur-a5.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
+      <!-- 8. KARTU NAMA CUSTOM -->
       <div class="card product-item" data-category="kertas">
         <div class="product-img-box">
-          <img src="assets/brosur-a5.jpg" alt="Brosur Undangan A5" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/kartu-nama.jpg" alt="Kartu Nama Custom" style="width:100%; height:100%; object-fit:contain;">
         </div>
-        <span class="product-cat">Kartu & Brosur</span>
-        <h3 class="product-title">Brosur Undangan A5</h3>
-        <p class="product-desc">Bahan Art Paper 120gr mengkilap, isi 200 lembar, cocok untuk undangan atau brosur promosi.</p>
-        <div class="product-price">Rp 150.000 <span>/ 200 lembar</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Brosur Undangan A5', 150000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Brosur Undangan A5', 150000)">💬 Pesan Langsung via WA</button>
+        <span class="product-cat">Brosur & Kartu</span>
+        <h3 class="product-title">Kartu Nama Custom (1 Box)</h3>
+        <p class="product-desc">Isi 100 lembar bahan Art Carton 260gsm tebal, opsi sudut tumpul & laminasi doff/glossy.</p>
+        <div class="product-price">Rp 35.000 <span>/ box</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Kartu Nama Custom (1 Box isi 100)', 35000)">+ Keranjang</button>
+          <a href="order.html?produk=Kartu%20Nama%20Custom%20(1%20Box%20isi%20100)&price=35000&img=assets/kartu-nama.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
+      <!-- 9. THANK YOU CARD -->
       <div class="card product-item" data-category="kertas">
         <div class="product-img-box">
-          <img src="assets/thankyou-card.jpg" alt="Thank You Card Custom" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/thankyou-card.jpg" alt="Thank You Card Olshop" style="width:100%; height:100%; object-fit:contain;">
         </div>
-        <span class="product-cat">Kartu & Brosur</span>
-        <h3 class="product-title">Thank You Card Custom</h3>
-        <p class="product-desc">Kartu ucapan terima kasih untuk paket olshop ukuran 9x6 cm, cetak 2 sisi penuh warna.</p>
-        <div class="product-price">Rp 20.000 <span>/ 50 pcs</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Thank You Card Custom', 20000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Thank You Card Custom', 20000)">💬 Pesan Langsung via WA</button>
-        </div>
-      </div>
-
-      <!-- KATEGORI 4: MERCH & KEMASAN -->
-      <div class="card product-item" data-category="merch">
-        <div class="product-img-box">
-          <img src="assets/paper-bag.jpg" alt="Paper Bag Kraft Custom" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
-        </div>
-        <span class="product-cat">Merch & Kemasan</span>
-        <h3 class="product-title">Paper Bag Kraft Custom</h3>
-        <p class="product-desc">Tas kertas ramah lingkungan dengan tali kuat, sablon/cetak logo brand kamu sendiri.</p>
-        <div class="product-price">Rp 45.000 <span>/ 12 pcs</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Paper Bag Kraft Custom', 45000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Paper Bag Kraft Custom', 45000)">💬 Pesan Langsung via WA</button>
+        <span class="product-cat">Brosur & Kartu</span>
+        <h3 class="product-title">Thank You Card Olshop (100 pcs)</h3>
+        <p class="product-desc">Kartu ucapan terima kasih untuk paket online shop agar branding makin berkesan di mata pembeli.</p>
+        <div class="product-price">Rp 25.000 <span>/ 100 pcs</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Thank You Card Olshop (100 pcs)', 25000)">+ Keranjang</button>
+          <a href="order.html?produk=Thank%20You%20Card%20Olshop%20(100%20pcs)&price=25000&img=assets/thankyou-card.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
-      <div class="card product-item" data-category="merch">
+      <!-- 10. HANG TAG & LABEL FASHION -->
+      <div class="card product-item" data-category="packaging">
         <div class="product-img-box">
-          <img src="assets/mug-custom.jpg" alt="Mug Keramik Custom Print" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/hang-tag.jpg" alt="Hang Tag & Label Produk" style="width:100%; height:100%; object-fit:contain;">
         </div>
-        <span class="product-cat">Merch & Kemasan</span>
-        <h3 class="product-title">Mug Keramik Custom Print</h3>
-        <p class="product-desc">Mug putih SNI kualitas premium, hasil cetak tajam & awet untuk kado atau souvenir acara.</p>
-        <div class="product-price">Rp 28.000 <span>/ pcs</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Mug Keramik Custom Print', 28000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Mug Keramik Custom Print', 28000)">💬 Pesan Langsung via WA</button>
+        <span class="product-cat">Paper Bag & Hang Tag</span>
+        <h3 class="product-title">Hang Tag & Label Brand</h3>
+        <p class="product-desc">Bahan tebal Art Carton dengan lubang plong presisi untuk brand fashion, hijab, dan hampers.</p>
+        <div class="product-price">Rp 35.000 <span>/ 100 pcs</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Hang Tag & Label Brand (100 pcs)', 35000)">+ Keranjang</button>
+          <a href="order.html?produk=Hang%20Tag%20%26%20Label%20Brand%20(100%20pcs)&price=35000&img=assets/hang-tag.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
+      <!-- 11. PAPER BAG CUSTOM -->
+      <div class="card product-item" data-category="packaging">
+        <div class="product-img-box">
+          <img src="assets/paper-bag.jpg" alt="Paper Bag Custom" style="width:100%; height:100%; object-fit:contain;">
+        </div>
+        <span class="product-cat">Paper Bag & Hang Tag</span>
+        <h3 class="product-title">Paper Bag Custom Souvenir</h3>
+        <p class="product-desc">Tas kertas custom desain ulang tahun, aqiqah, atau kemasan toko dengan tali kuat & rapi.</p>
+        <div class="product-price">Rp 4.500 <span>/ pcs</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Paper Bag Custom Souvenir', 4500)">+ Keranjang</button>
+          <a href="order.html?produk=Paper%20Bag%20Custom%20Souvenir&price=4500&img=assets/paper-bag.jpg" class="btn btn-outline">Detail</a>
+        </div>
+      </div>
+
+      <!-- 12. MUG CUSTOM -->
       <div class="card product-item" data-category="merch">
         <div class="product-img-box">
-          <img src="assets/hang-tag.jpg" alt="Hang Tag Label Baju / Hijab" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+          <img src="assets/mug-custom.jpg" alt="Mug Custom" style="width:100%; height:100%; object-fit:contain;">
         </div>
-        <span class="product-cat">Merch & Kemasan</span>
-        <h3 class="product-title">Hang Tag Label Baju / Hijab</h3>
-        <p class="product-desc">Bahan tebal Art Carton 310gr + laminasi doff, sudah dilubangi rapi untuk label produk.</p>
-        <div class="product-price">Rp 30.000 <span>/ 100 pcs</span></div>
-        <div style="display: flex; gap: 8px; flex-direction: column;">
-          <button class="btn btn-primary" style="width: 100%;" onclick="tambahKeranjang('Hang Tag Label Baju / Hijab', 30000)">🛒 + Tambah ke Keranjang</button>
-          <button class="btn btn-outline" style="width: 100%;" onclick="pesanViaWA('Hang Tag Label Baju / Hijab', 30000)">💬 Pesan Langsung via WA</button>
+        <span class="product-cat">Merchandise</span>
+        <h3 class="product-title">Mug Keramik Custom</h3>
+        <p class="product-desc">Cetak foto, desain Spotify, atau logo usaha. Cocok untuk kado spesial maupun souvenir acara.</p>
+        <div class="product-price">Rp 25.000 <span>/ pcs</span></div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="tambahKeKeranjang('Mug Keramik Custom', 25000)">+ Keranjang</button>
+          <a href="order.html?produk=Mug%20Keramik%20Custom&price=25000&img=assets/mug-custom.jpg" class="btn btn-outline">Detail</a>
         </div>
       </div>
 
     </div>
   </main>
 
-  <footer>
-    <p>Thanks For Support My Business — <strong>@Nayhijrahstore</strong></p>
-    <p style="margin-top: 4px; font-size: 0.8rem;">&copy; 2026 Naystore Printing. All rights reserved.</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Naystore (@Nayhijrahstore)</strong>
+        <span>Percetakan Digital Cepat, Rapi & Presisi</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="promo.html">Promo</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p class="footer-copy">&copy; 2026 Naystore. All rights reserved.</p>
+    </div>
   </footer>
 
   <script>
-    const NOMOR_WA_ADMIN = "6285640766792";
-
     function filterProduk(kategori, btn) {
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
 
       document.querySelectorAll('.product-item').forEach(item => {
-        if (kategori === 'semua' || item.dataset.category === kategori) {
+        if (kategori === 'all' || item.getAttribute('data-category') === kategori) {
           item.style.display = 'block';
         } else {
           item.style.display = 'none';
@@ -237,39 +261,46 @@
       });
     }
 
-    function updateBadge() {
-      const cart = JSON.parse(localStorage.getItem('naystore_cart')) || [];
-      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById('nav-cart-count').innerText = totalQty;
-    }
-
-    function tambahKeranjang(nama, harga) {
-      let cart = JSON.parse(localStorage.getItem('naystore_cart')) || [];
-      const index = cart.findIndex(item => item.nama === nama);
-      if (index > -1) {
-        cart[index].qty += 1;
-      } else {
-        cart.push({ nama: nama, harga: harga, qty: 1 });
+    function tambahKeKeranjang(namaProduk, harga) {
+      let cart = [];
+      try {
+        cart = JSON.parse(localStorage.getItem('naystore_cart')) || [];
+        if (!Array.isArray(cart)) cart = [];
+      } catch (e) {
+        cart = [];
       }
+
+      cart.push({
+        name: namaProduk,
+        price: harga,
+        qty: 1,
+        designMode: 'link',
+        designLink: '',
+        docName: '',
+        itemNote: ''
+      });
+
       localStorage.setItem('naystore_cart', JSON.stringify(cart));
-      updateBadge();
-      alert('✅ "' + nama + '" berhasil masuk ke keranjang!');
+      updateNavCart();
+
+      if (confirm(`"${namaProduk}" masuk keranjang!\n\nKlik OK untuk langsung buka Keranjang & atur desain, atau Cancel untuk lanjut pilih barang.`)) {
+        window.location.href = 'keranjang.html';
+      }
     }
 
-    function pesanViaWA(nama, harga) {
-      const hargaFormat = 'Rp ' + harga.toLocaleString('id-ID');
-      const pesan = `Halo Admin Naystore! Saya mau pesan layanan cetak:\n\n` +
-                    `• *Produk:* ${nama}\n` +
-                    `• *Harga:* ${hargaFormat}\n` +
-                    `• *Jumlah:* 1\n\n` +
-                    `Mohon info untuk pengiriman file desain dan pembayarannya ya. Terima kasih!`;
-
-      const urlWA = `https://wa.me/${NOMOR_WA_ADMIN}?text=${encodeURIComponent(pesan)}`;
-      window.open(urlWA, '_blank');
+    function updateNavCart() {
+      let cart = [];
+      try {
+        cart = JSON.parse(localStorage.getItem('naystore_cart')) || [];
+        if (!Array.isArray(cart)) cart = [];
+      } catch (e) {
+        cart = [];
+      }
+      const totalItem = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+      document.getElementById('nav-cart-count').textContent = totalItem;
     }
 
-    updateBadge();
+    updateNavCart();
   </script>
-
 </body>
 </html>
